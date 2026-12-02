@@ -7,10 +7,30 @@
     <meta name="description" content="沿深圳真实路网自由驾驶，探索南山、福田、罗湖的城市地标。" />
     <title>深城纪 · 一路向海</title>
     <link rel="icon" href="/shenchengji/favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="/shenchengji/assets/index-BwaBy9ZY.js"></script>
+    <link rel="modulepreload" href="/shenchengji/assets/index-BwaBy9ZY.js">
     <link rel="stylesheet" crossorigin href="/shenchengji/assets/index-Bft_KyX-.css">
   </head>
   <body>
+    <section id="startup" role="status" style="position:fixed;inset:0;z-index:9999;display:grid;place-content:center;text-align:center;background:#1f282b;color:#fff;font:16px/1.6 system-ui">
+      <p id="startup-message">正在下载《深城纪》启动程序…</p>
+      <a id="startup-retry" href="./" hidden style="color:#fff">重新加载</a>
+    </section>
+    <script type="module">
+      const startup = document.querySelector("#startup");
+      const showRetry = () => {
+        document.querySelector("#startup-message").textContent = "启动程序还未下载完成，请稍候或重新加载。";
+        document.querySelector("#startup-retry").hidden = false;
+      };
+      const timer = setTimeout(showRetry, 20000);
+      import("/shenchengji/assets/index-BwaBy9ZY.js").then(() => {
+        clearTimeout(timer);
+        startup.remove();
+      }, () => {
+        clearTimeout(timer);
+        showRetry();
+        document.querySelector("#startup-message").textContent = "启动程序下载失败，请重新加载。";
+      });
+    </script>
     <canvas id="game" aria-label="深城纪三维游戏场景"></canvas>
     <div id="ui"></div>
   </body>
